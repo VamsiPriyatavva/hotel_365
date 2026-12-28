@@ -1,18 +1,21 @@
 from typing import List, Optional
 
-from fastapi import APIRouter, Depends, HTTPException, Query
+from fastapi import APIRouter, Depends, Query
 from sqlalchemy.orm import Session
 
 from app.core.deps import require_owner
 from app.database.session import get_db
 from app.models.user import User
-from app.repositories.audit_repo import AuditRepository
 from app.repositories.booking_repo import BookingRepository
 from app.schemas.booking import (
     CateringOut,
     CateringStatusUpdate,
     ReservationOut,
     ReservationStatusUpdate,
+)
+from app.services.booking_service import (
+    update_catering_status as apply_catering_status,
+    update_reservation_status as apply_reservation_status,
 )
 
 router = APIRouter()
@@ -36,16 +39,7 @@ def update_reservation_status(
     actor: User = Depends(require_owner),
     db: Session = Depends(get_db),
 ):
-    row = BookingRepository(db).get_reservation(reservation_id)
-    if not row:
-        raise HTTPException(status_code=404, detail="Reservation not found.")
-    row.status = payload.status
-    row.updated_by = actor.id
-    AuditRepository(db).record(
-        actor.id, "reservation.status", "reservation", row.id, {"status": payload.status}
-    )
-    db.commit()
-    db.refresh(row)
+    row = apply_reservation_status(db, reservation_id, payload, actor.id)
     return ReservationOut.model_validate(row)
 
 
@@ -66,16 +60,5 @@ def update_catering_status(
     actor: User = Depends(require_owner),
     db: Session = Depends(get_db),
 ):
-    row = BookingRepository(db).get_catering(enquiry_id)
-    if not row:
-        raise HTTPException(status_code=404, detail="Catering enquiry not found.")
-    row.status = payload.status
-    if payload.agreed_menu_notes is not None:
-        row.agreed_menu_notes = payload.agreed_menu_notes.strip()
-    row.updated_by = actor.id
-    AuditRepository(db).record(
-        actor.id, "catering.status", "catering_enquiry", row.id, {"status": payload.status}
-    )
-    db.commit()
-    db.refresh(row)
+    row = apply_catering_status(db, enquiry_id, payload, actor.id)
     return CateringOut.model_validate(row)

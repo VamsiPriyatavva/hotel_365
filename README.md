@@ -1,77 +1,68 @@
-# Sneha Family Restaurant — Full-Stack Clean Architecture
+# hotel_365 — Sneha Family Restaurant
 
-Production-ready full-stack web application migrated from the Lovable app (`https://open-project-pathfinder.lovable.app/`) and organized with Clean Architecture principles on branch `refactor/clean-architecture`.
-
-- Branch `main` (`ffebea7`) and `backups/original_prototype/` preserve the initial snapshot.
-- Branch `migration/react-fastapi-postgres` (`82987ed`) preserves the first migrated build.
-- Legacy root prototype files remain untouched at the repo root per preference.
+Full-stack restaurant platform for **Sneha Family Restaurant** (Singarayakonda, Andhra Pradesh) — featuring online ordering with WhatsApp checkout, 160-dish searchable menu across 17 categories, table reservations, catering enquiries, counter billing with PDF/thermal printing, sales analytics, and JWT role-based owner admin.
 
 ## Technology Stack
 
 | Layer | Technology |
 | --- | --- |
-| Frontend (`frontend/`) | HTML5, CSS3 (OKLCH design tokens + `Figtree` font), JavaScript (ES6+ / JSX), React 19, React Router v7, Vite, `pdf-lib` |
-| Backend (`backend/`) | Python 3.12 (Docker) / FastAPI, Pydantic v2, SQLAlchemy 2.0 ORM, PyJWT, bcrypt, Swagger/OpenAPI |
+| Frontend | HTML5, CSS3 (OKLCH design tokens + `Figtree` font), JavaScript ES6+, React 19, React Router v7, Vite 6, `pdf-lib` |
+| Backend | Python 3.12 (Docker), FastAPI, Pydantic v2, SQLAlchemy 2.0 ORM, PyJWT, bcrypt, Swagger/OpenAPI |
 | Database | PostgreSQL 16, Alembic migrations, atomic sequential bill counters (`ONL-*`, `OFF-*`) |
-| Media Assets | 182 self-hosted WebP/PNG assets under `frontend/public/images/` |
-| Deployment | Docker Compose (`db`, `backend`, `frontend` w/ Nginx reverse proxy) |
+| Deployment | Docker, Docker Compose, Nginx reverse proxy |
 
-## Clean Architecture Structure
+## Repository Structure
 
 ```text
-c:\8967\
-├── frontend/
+hotel_365/
+├── frontend/                  # Active React 19 + Vite application (182 self-hosted images)
 │   ├── public/
 │   │   ├── favicon.svg
-│   │   └── images/                  # 182 self-hosted WebP/PNG assets
+│   │   └── images/            # 4 brand + 17 categories + 160 dish WebP/PNG photos
 │   ├── src/
-│   │   ├── assets/media.js          # Centralized brand/fallback media constants
+│   │   ├── assets/            # Centralized media path constants
 │   │   ├── components/
-│   │   │   ├── admin/               # 8 modular admin dashboard components
-│   │   │   ├── common/              # BillViewModal, FormParts, PageIntro, ProtectedRoute
-│   │   │   └── layout/              # SiteHeader, SiteFooter, CartDrawer
-│   │   ├── hooks/                   # useAuth.jsx, useCart.jsx
-│   │   ├── layouts/                 # PublicLayout.jsx
-│   │   ├── pages/                   # Home, Menu, Reservations, Catering, Location, Contact, Auth, ResetPassword, Admin
-│   │   ├── services/                # api.js (JWT + refresh), restaurantApi.js
-│   │   ├── styles/                  # tokens.css, global.css, print.css
-│   │   ├── types/models.js          # JSDoc typedefs mirroring backend schemas
-│   │   ├── utils/                   # siteConfig.js, pdfBill.js
+│   │   │   ├── admin/         # 8 modular admin dashboard components
+│   │   │   ├── common/        # BillViewModal, FormParts, PageIntro, ProtectedRoute
+│   │   │   └── layout/        # SiteHeader, SiteFooter, CartDrawer
+│   │   ├── hooks/             # useAuth.jsx, useCart.jsx
+│   │   ├── layouts/           # PublicLayout.jsx
+│   │   ├── pages/             # Home, Menu, Reservations, Catering, Location, Contact, Auth, ResetPassword, Admin
+│   │   ├── services/          # api.js (JWT + refresh), restaurantApi.js
+│   │   ├── styles/            # tokens.css, global.css, print.css
+│   │   ├── types/             # JSDoc typedefs matching backend schemas
+│   │   ├── utils/             # siteConfig.js, pdfBill.js
 │   │   ├── App.jsx
 │   │   └── main.jsx
+│   ├── .dockerignore
+│   ├── .env.example
+│   ├── Dockerfile
 │   ├── jsconfig.json
-│   ├── Dockerfile
 │   ├── nginx.conf
-│   ├── package.json
-│   └── .env.example
+│   └── package.json
 │
-├── backend/
-│   ├── alembic/
-│   │   ├── versions/0001_initial_schema.py
-│   │   ├── env.py
-│   │   └── script.py.mako
+├── backend/                   # Modular FastAPI + SQLAlchemy + Alembic backend
+│   ├── alembic/               # 0001_initial_schema.py
 │   ├── app/
-│   │   ├── api/v1/
-│   │   │   ├── admin/               # analytics, orders, bills, menu, enquiries, owners, router
-│   │   │   ├── auth.py
-│   │   │   ├── health.py
-│   │   │   ├── menu.py
-│   │   │   ├── public.py
-│   │   │   └── router.py            # Central v1 APIRouter aggregator
-│   │   ├── core/                    # config, security, deps (RBAC), errors
-│   │   ├── database/                # base, session, seed_data.json (17 categories, 160 dishes)
-│   │   ├── models/                  # user, menu, order, booking, audit (+ __init__ re-exports)
-│   │   ├── repositories/            # user_repo, menu_repo, order_repo, booking_repo, audit_repo
-│   │   ├── schemas/                 # auth, menu, order, booking, audit, validators
-│   │   ├── services/                # auth_service, billing_service, menu_service, analytics_service, seed_service
-│   │   ├── utils/                   # datetime_utils, slugs, files, email
+│   │   ├── api/v1/            # Thin HTTP routers (auth, health, menu, public, admin/*)
+│   │   ├── core/              # config, security, deps (RBAC), errors
+│   │   ├── database/          # base, session, seed_data.json (17 categories, 160 dishes)
+│   │   ├── models/            # 12 domain SQLAlchemy ORM models
+│   │   ├── repositories/      # Pure SQLAlchemy data access layer
+│   │   ├── schemas/           # Pydantic v2 request/response schemas & validators
+│   │   ├── services/          # Business logic (auth, billing, booking, menu, analytics, seed)
+│   │   ├── utils/             # datetime_utils, slugs, files, email
 │   │   └── main.py
-│   ├── scripts/                     # seed_menu.py, import_supabase_dump.py
-│   ├── tests/test_api.py            # pytest API + RBAC + CRUD integration suite
-│   ├── Dockerfile
+│   ├── scripts/               # seed_menu.py, import_supabase_dump.py
+│   ├── tests/                 # pytest integration suite (test_api.py)
+│   ├── .dockerignore
+│   ├── .env.example
 │   ├── alembic.ini
-│   ├── requirements.txt
-│   └── .env.example
+│   ├── Dockerfile
+│   └── requirements.txt
+│
+├── archive/
+│   └── legacy-prototype/      # Safely archived Turn-1 TanStack prototype (unused by app)
 │
 ├── docker-compose.yml
 ├── .env.example
@@ -79,14 +70,24 @@ c:\8967\
 └── README.md
 ```
 
-## Quick Start (Docker Compose)
+## Production Deployment (Docker Compose)
 
-1. Copy `.env.example` to `.env` and fill in secrets (`POSTGRES_PASSWORD`, `JWT_SECRET_KEY`, optional `INITIAL_OWNER_EMAIL` / `INITIAL_OWNER_PASSWORD`, optional `VITE_GOOGLE_MAPS_BROWSER_KEY`).
-2. Start services:
+1. Copy `.env.example` to `.env` and configure strong secrets:
+   - `POSTGRES_DB`, `POSTGRES_USER`, `POSTGRES_PASSWORD`
+   - `JWT_SECRET_KEY` (`python -c "import secrets; print(secrets.token_urlsafe(48))"`)
+   - `INITIAL_OWNER_EMAIL` & `INITIAL_OWNER_PASSWORD` (first `/admin` owner account)
+   - Optional: `VITE_GOOGLE_MAPS_BROWSER_KEY` (HTTP-referrer restricted for `/location`)
+2. Start all services (PostgreSQL 16 + FastAPI + Nginx React frontend):
    ```bash
    docker compose up --build -d
    ```
-3. Open **http://localhost:8080** (frontend), **http://localhost:8000/docs** (Swagger UI), and **http://localhost:8000/api/v1/health**.
+3. Verify running services:
+   - **Frontend**: http://localhost:8080
+   - **Swagger API Docs**: http://localhost:8000/docs
+   - **ReDoc**: http://localhost:8000/redoc
+   - **Health Check**: http://localhost:8000/api/v1/health
+
+Backend runs `alembic upgrade head` and idempotent `python scripts/seed_menu.py` automatically on startup; Nginx proxies `/api/` and `/uploads/` directly to FastAPI.
 
 ## Local Development
 
@@ -107,20 +108,27 @@ python -m uvicorn app.main:app --reload --port 8000
 cd frontend
 copy .env.example .env
 pnpm install
-pnpm run dev        # http://localhost:5173 (proxies /api and /uploads to :8000)
+pnpm run dev        # http://localhost:5173 (proxies /api & /uploads to :8000)
 ```
 
-### Tests & Verification
+### Tests & Build
 ```bash
 cd backend && pytest -v
 cd frontend && pnpm run build
 ```
 
-## Safe Supabase / Lovable Cloud Data Import
-Export existing tables as JSON/CSV into `backups/supabase_export/`, then run:
+## Safe Supabase / Lovable Cloud Record Import
+
+Export existing records into `backups/supabase_export/` (git-ignored), then run:
 ```bash
 cd backend
 python scripts/import_supabase_dump.py --input-dir ../backups/supabase_export --dry-run
 python scripts/import_supabase_dump.py --input-dir ../backups/supabase_export
 ```
-Uses `INSERT`-only semantics and syncs `ONL` / `OFF` bill counters safely above imported sequence values.
+
+## Branch History
+- `main` — stable full-stack release
+- `architecture/cleanup` — archived legacy root files, Nginx `/uploads/` fix, thin API layer, `.dockerignore`, Docker health dependency
+- `refactor/clean-architecture` — modular repositories/services/utils & split admin tabs
+- `migration/react-fastapi-postgres` — initial React JSX + FastAPI + PostgreSQL migration
+- Tag `baseline-prototype` — original Turn-1 snapshot
