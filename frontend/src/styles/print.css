@@ -1,0 +1,28 @@
+@media print {
+  body * {
+    visibility: hidden;
+  }
+
+  .print-bill,
+  .print-bill * {
+    visibility: visible;
+  }
+
+  .print-bill {
+    position: fixed;
+    left: 0;
+    top: 0;
+    width: 100%;
+    max-width: 80mm;
+    padding: 8mm;
+    background: #ffffff;
+    color: #000000;
+    font-size: 11pt;
+    box-shadow: none !important;
+    border: none !important;
+  }
+
+  .no-print {
+    display: none !important;
+  }
+}
