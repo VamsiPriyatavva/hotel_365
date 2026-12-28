@@ -1,6 +1,7 @@
 import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { ArrowRight, MapPin, Search } from "lucide-react";
+import { BRAND_MEDIA } from "../assets/media.js";
 import { restaurantApi } from "../services/restaurantApi.js";
 import { HIGHLIGHTS, SITE_CONFIG } from "../utils/siteConfig.js";
 
@@ -27,7 +28,7 @@ export function HomePage() {
       {/* Hero section — preserved layout, photography & OKLCH tokens */}
       <section className="home-hero">
         <img
-          src="/images/brand/andhra-table.webp"
+          src={BRAND_MEDIA.heroTable}
           alt=""
           aria-hidden="true"
           fetchPriority="high"
@@ -66,7 +67,7 @@ export function HomePage() {
                 </span>
               </div>
               <img
-                src="/images/categories/cat-biryani.webp"
+                src={BRAND_MEDIA.fallbackCategory}
                 alt=""
                 width="480"
                 height="480"
@@ -83,7 +84,7 @@ export function HomePage() {
                 </span>
               </div>
               <img
-                src="/images/brand/card-table.webp"
+                src={BRAND_MEDIA.cardTable}
                 alt=""
                 width="480"
                 height="480"
@@ -100,7 +101,7 @@ export function HomePage() {
                 </span>
               </div>
               <img
-                src="/images/brand/card-catering.webp"
+                src={BRAND_MEDIA.cardCatering}
                 alt=""
                 width="480"
                 height="480"
@@ -125,7 +126,7 @@ export function HomePage() {
                   >
                     <span className="cat-pill-card__img-wrap">
                       <img
-                        src={cat.image_url || "/images/categories/cat-biryani.webp"}
+                        src={cat.image_url || BRAND_MEDIA.fallbackCategory}
                         alt={cat.name}
                         loading="lazy"
                         className="cat-pill-card__img"

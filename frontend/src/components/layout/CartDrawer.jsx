@@ -1,19 +1,19 @@
 import { useEffect, useMemo, useState } from "react";
 import { ArrowRight, Banknote, CreditCard, MessageCircle, Minus, Plus, X } from "lucide-react";
-import { useCart } from "../hooks/useCart.jsx";
-import { restaurantApi } from "../services/restaurantApi.js";
+import { useCart } from "../../hooks/useCart.jsx";
+import { restaurantApi } from "../../services/restaurantApi.js";
 import {
   PHONE_REGEX,
   buildOrderWhatsappMessage,
   formatRupees,
   whatsappUrl,
-} from "../utils/siteConfig.js";
-import { Field, FormError } from "./FormParts.jsx";
+} from "../../utils/siteConfig.js";
+import { Field, FormError } from "../common/FormParts.jsx";
 
 export function CartDrawer({ menuItems = [] }) {
   const { cart, changeItem, clear, drawerOpen, setDrawerOpen, takeaway, setTakeaway } =
     useCart();
-  const [step, setStep] = useState("review"); // review | checkout | receipt
+  const [step, setStep] = useState("review");
   const [name, setName] = useState("");
   const [phone, setPhone] = useState("");
   const [notes, setNotes] = useState("");
@@ -134,9 +134,7 @@ export function CartDrawer({ menuItems = [] }) {
                       key={item.id}
                       style={{ display: "flex", justifyContent: "space-between", padding: "0.3rem 0", fontSize: "0.9rem" }}
                     >
-                      <span>
-                        {item.item_name} × {item.quantity}
-                      </span>
+                      <span>{item.item_name} × {item.quantity}</span>
                       <strong>{formatRupees(item.line_total)}</strong>
                     </li>
                   ))}
@@ -182,88 +180,35 @@ export function CartDrawer({ menuItems = [] }) {
           <form onSubmit={handleSubmit} style={{ display: "flex", flexDirection: "column", flex: 1, minHeight: 0 }} noValidate>
             <div className="drawer-body" style={{ display: "flex", flexDirection: "column", gap: "1rem" }}>
               <div className="segmented" style={{ alignSelf: "flex-start" }}>
-                <button
-                  type="button"
-                  className={takeaway ? "active" : ""}
-                  onClick={() => setTakeaway(true)}
-                >
+                <button type="button" className={takeaway ? "active" : ""} onClick={() => setTakeaway(true)}>
                   Takeaway
                 </button>
-                <button
-                  type="button"
-                  className={!takeaway ? "active" : ""}
-                  onClick={() => setTakeaway(false)}
-                >
+                <button type="button" className={!takeaway ? "active" : ""} onClick={() => setTakeaway(false)}>
                   Dine-in
                 </button>
               </div>
-
               <Field id="order-name" label="Your name">
-                <input
-                  id="order-name"
-                  className="field"
-                  value={name}
-                  onChange={(e) => setName(e.target.value)}
-                  autoComplete="name"
-                />
+                <input id="order-name" className="field" value={name} onChange={(e) => setName(e.target.value)} autoComplete="name" />
               </Field>
               <Field id="order-phone" label="Phone number">
-                <input
-                  id="order-phone"
-                  className="field"
-                  type="tel"
-                  value={phone}
-                  onChange={(e) => setPhone(e.target.value)}
-                  autoComplete="tel"
-                />
+                <input id="order-phone" className="field" type="tel" value={phone} onChange={(e) => setPhone(e.target.value)} autoComplete="tel" />
               </Field>
               <Field id="order-notes" label="Notes (optional)">
-                <textarea
-                  id="order-notes"
-                  className="field"
-                  rows={2}
-                  maxLength={500}
-                  value={notes}
-                  onChange={(e) => setNotes(e.target.value)}
-                />
+                <textarea id="order-notes" className="field" rows={2} maxLength={500} value={notes} onChange={(e) => setNotes(e.target.value)} />
               </Field>
-
               <div className="field-group">
                 <span className="field-label">Payment</span>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.6rem",
-                    border: "2px solid var(--primary)",
-                    borderRadius: "var(--radius-md)",
-                    padding: "0.75rem",
-                    fontWeight: 700,
-                  }}
-                >
+                <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", border: "2px solid var(--primary)", borderRadius: "var(--radius-md)", padding: "0.75rem", fontWeight: 700 }}>
                   <Banknote size={18} style={{ color: "var(--primary)" }} />
                   {takeaway ? "Cash on pickup" : "Cash at the table"}
                 </div>
-                <div
-                  style={{
-                    display: "flex",
-                    alignItems: "center",
-                    gap: "0.6rem",
-                    border: "1px solid var(--border)",
-                    borderRadius: "var(--radius-md)",
-                    padding: "0.75rem",
-                    color: "var(--muted-foreground)",
-                    opacity: 0.65,
-                  }}
-                >
+                <div style={{ display: "flex", alignItems: "center", gap: "0.6rem", border: "1px solid var(--border)", borderRadius: "var(--radius-md)", padding: "0.75rem", color: "var(--muted-foreground)", opacity: 0.65 }}>
                   <CreditCard size={18} />
                   Pay online (not available yet)
                 </div>
               </div>
-
               <FormError message={error} />
             </div>
-
             <div className="drawer-footer" style={{ display: "flex", flexDirection: "column", gap: "0.6rem" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline", fontWeight: 900 }}>
                 <span>To pay</span>
@@ -302,7 +247,6 @@ export function CartDrawer({ menuItems = [] }) {
                 ))}
               </ul>
             </div>
-
             <div className="drawer-footer" style={{ display: "flex", flexDirection: "column", gap: "0.65rem" }}>
               <div style={{ display: "flex", justifyContent: "space-between", alignItems: "baseline" }}>
                 <strong>To pay</strong>

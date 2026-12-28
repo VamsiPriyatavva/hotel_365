@@ -1,17 +1,14 @@
-from app.models.models import (
+from app.models.audit import OwnerAuditLog
+from app.models.booking import CateringEnquiry, Reservation
+from app.models.menu import MenuCategory, MenuItem
+from app.models.order import (
     BillCounter,
-    CateringEnquiry,
     CounterBill,
     CounterBillItem,
-    MenuCategory,
-    MenuItem,
     OnlineOrder,
     OnlineOrderItem,
-    OwnerAuditLog,
-    PasswordResetToken,
-    Reservation,
-    User,
 )
+from app.models.user import PasswordResetToken, User
 
 __all__ = [
     "BillCounter",

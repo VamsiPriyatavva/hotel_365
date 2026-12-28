@@ -1,6 +1,6 @@
 import { useLocation } from "react-router-dom";
 import { MessageCircle, Phone } from "lucide-react";
-import { SITE_CONFIG, whatsappUrl } from "../utils/siteConfig.js";
+import { SITE_CONFIG, whatsappUrl } from "../../utils/siteConfig.js";
 
 export function SiteFooter() {
   const { pathname } = useLocation();

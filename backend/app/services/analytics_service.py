@@ -1,44 +1,11 @@
 from collections import defaultdict
-from datetime import date, datetime, time, timedelta, timezone
+from datetime import date
 from typing import Dict, List, Optional
 
-from sqlalchemy.orm import Session, selectinload
+from sqlalchemy.orm import Session
 
-from app.models.models import CounterBill, OnlineOrder
-
-IST = timezone(timedelta(hours=5, minutes=30))
-
-
-def _date_bounds(
-    from_date: Optional[date],
-    to_date: Optional[date],
-    days: Optional[int],
-) -> tuple[Optional[datetime], Optional[datetime]]:
-    if from_date or to_date:
-        start_dt = (
-            datetime.combine(from_date, time.min, tzinfo=IST).astimezone(timezone.utc)
-            if from_date
-            else None
-        )
-        end_dt = (
-            datetime.combine(to_date + timedelta(days=1), time.min, tzinfo=IST).astimezone(
-                timezone.utc
-            )
-            if to_date
-            else None
-        )
-        return start_dt, end_dt
-
-    if days and days > 0:
-        today_ist = datetime.now(IST).date()
-        start_date = today_ist - timedelta(days=days - 1)
-        start_dt = datetime.combine(start_date, time.min, tzinfo=IST).astimezone(timezone.utc)
-        end_dt = datetime.combine(today_ist + timedelta(days=1), time.min, tzinfo=IST).astimezone(
-            timezone.utc
-        )
-        return start_dt, end_dt
-
-    return None, None
+from app.repositories.order_repo import OrderRepository
+from app.utils.datetime_utils import IST, ist_date_bounds_to_utc
 
 
 def compute_sales_analytics(
@@ -48,27 +15,11 @@ def compute_sales_analytics(
     days: Optional[int] = None,
     service_type: Optional[str] = None,
 ) -> dict:
-    start_dt, end_dt = _date_bounds(from_date, to_date, days)
+    start_dt, end_dt = ist_date_bounds_to_utc(from_date, to_date, days)
+    repo = OrderRepository(db)
 
-    online_q = db.query(OnlineOrder).options(selectinload(OnlineOrder.items))
-    offline_q = (
-        db.query(CounterBill)
-        .options(selectinload(CounterBill.items))
-        .filter(CounterBill.deleted_at.is_(None))
-    )
-
-    if start_dt:
-        online_q = online_q.filter(OnlineOrder.created_at >= start_dt)
-        offline_q = offline_q.filter(CounterBill.created_at >= start_dt)
-    if end_dt:
-        online_q = online_q.filter(OnlineOrder.created_at < end_dt)
-        offline_q = offline_q.filter(CounterBill.created_at < end_dt)
-    if service_type in ("dine_in", "takeaway"):
-        online_q = online_q.filter(OnlineOrder.order_type == service_type)
-        offline_q = offline_q.filter(CounterBill.order_type == service_type)
-
-    online_orders = online_q.all()
-    counter_bills = offline_q.all()
+    online_orders = repo.filter_online_orders_for_analytics(start_dt, end_dt, service_type)
+    counter_bills = repo.filter_counter_bills_for_analytics(start_dt, end_dt, service_type)
 
     online_revenue = sum(o.total_amount for o in online_orders)
     offline_revenue = sum(b.total_amount for b in counter_bills)
@@ -131,47 +82,18 @@ def compute_sales_analytics(
             {"label": label, "revenue": data["revenue"], "count": data["count"]}
             for label, data in sorted(by_payment_map.items())
         ],
-        "daily_series": [
-            {"date": d, **stats} for d, stats in sorted(daily_map.items())
-        ],
+        "daily_series": [{"date": d, **stats} for d, stats in sorted(daily_map.items())],
         "top_dishes": top_dishes,
     }
 
 
 def search_bills(db: Session, query: str) -> List[dict]:
-    q = query.strip()
-    if not q:
+    cleaned = query.strip()
+    if not cleaned:
         return []
-    like = f"%{q}%"
-
-    online = (
-        db.query(OnlineOrder)
-        .options(selectinload(OnlineOrder.items))
-        .filter(
-            (OnlineOrder.bill_reference.ilike(like))
-            | (OnlineOrder.customer_name.ilike(like))
-            | (OnlineOrder.customer_phone.ilike(like))
-        )
-        .order_by(OnlineOrder.created_at.desc())
-        .limit(20)
-        .all()
-    )
-
-    counter = (
-        db.query(CounterBill)
-        .options(selectinload(CounterBill.items))
-        .filter(
-            CounterBill.deleted_at.is_(None),
-            (
-                (CounterBill.bill_reference.ilike(like))
-                | (CounterBill.customer_name.ilike(like))
-                | (CounterBill.customer_phone.ilike(like))
-            ),
-        )
-        .order_by(CounterBill.created_at.desc())
-        .limit(20)
-        .all()
-    )
+    repo = OrderRepository(db)
+    online = repo.search_online_orders(cleaned)
+    counter = repo.search_counter_bills(cleaned)
 
     results: List[dict] = []
     for o in online:

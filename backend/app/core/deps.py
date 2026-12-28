@@ -7,7 +7,8 @@ from sqlalchemy.orm import Session
 
 from app.core.security import decode_token
 from app.database.session import get_db
-from app.models.models import User
+from app.models.user import User
+from app.repositories.user_repo import UserRepository
 
 bearer_scheme = HTTPBearer(auto_error=False)
 
@@ -42,8 +43,7 @@ def get_optional_user(
     except jwt.PyJWTError:
         return None
 
-    user = db.query(User).filter(User.id == user_id, User.is_active.is_(True)).first()
-    return user
+    return UserRepository(db).get_active_by_id(str(user_id))
 
 
 def get_current_user(
@@ -82,7 +82,7 @@ def get_current_user(
             detail="Could not validate credentials.",
         )
 
-    user = db.query(User).filter(User.id == user_id, User.is_active.is_(True)).first()
+    user = UserRepository(db).get_active_by_id(str(user_id))
     if not user:
         raise HTTPException(
             status_code=status.HTTP_401_UNAUTHORIZED,

@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Field, FormError, FormSuccess } from "../components/FormParts.jsx";
-import { PageIntro } from "../components/PageIntro.jsx";
+import { Field, FormError, FormSuccess } from "../components/common/FormParts.jsx";
+import { PageIntro } from "../components/common/PageIntro.jsx";
 import { restaurantApi } from "../services/restaurantApi.js";
 import { EVENT_TYPES, PHONE_REGEX, todayIST } from "../utils/siteConfig.js";
 

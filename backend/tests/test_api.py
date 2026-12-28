@@ -22,7 +22,7 @@ from fastapi.testclient import TestClient
 from app.database.base import Base
 from app.database.session import SessionLocal, engine
 from app.main import app
-from app.services.seed import seed_menu_data
+from app.services.seed_service import seed_menu_data
 
 
 @pytest.fixture(scope="session", autouse=True)

@@ -2,7 +2,7 @@ from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
 
-from app.api import admin, auth, health, menu, public
+from app.api.v1.router import api_v1_router
 from app.core.config import settings
 from app.core.errors import register_exception_handlers
 
@@ -39,15 +39,10 @@ def create_app() -> FastAPI:
         response.headers.setdefault("Referrer-Policy", "strict-origin-when-cross-origin")
         return response
 
-    # Mount self-hosted uploaded dish photos
     app.mount("/uploads", StaticFiles(directory=str(settings.upload_path)), name="uploads")
 
     api_prefix = settings.API_PREFIX.rstrip("/")
-    app.include_router(health.router, prefix=api_prefix)
-    app.include_router(auth.router, prefix=api_prefix)
-    app.include_router(menu.router, prefix=api_prefix)
-    app.include_router(public.router, prefix=api_prefix)
-    app.include_router(admin.router, prefix=api_prefix)
+    app.include_router(api_v1_router, prefix=api_prefix)
 
     @app.get("/", tags=["Root"])
     def root() -> dict:

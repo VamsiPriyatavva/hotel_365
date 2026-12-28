@@ -1,5 +1,5 @@
 import { Navigate, Link } from "react-router-dom";
-import { useAuth } from "../hooks/useAuth.jsx";
+import { useAuth } from "../../hooks/useAuth.jsx";
 
 export function ProtectedRoute({ children }) {
   const { user, loading, isOwner, logout } = useAuth();
@@ -28,12 +28,8 @@ export function ProtectedRoute({ children }) {
             grant you owner access first.
           </p>
           <div style={{ display: "flex", gap: "0.75rem", justifyContent: "center", marginTop: "1.5rem" }}>
-            <Link to="/" className="btn btn--outline">
-              Back Home
-            </Link>
-            <button type="button" onClick={logout} className="btn btn--primary">
-              Sign out
-            </button>
+            <Link to="/" className="btn btn--outline">Back Home</Link>
+            <button type="button" onClick={logout} className="btn btn--primary">Sign out</button>
           </div>
         </div>
       </section>

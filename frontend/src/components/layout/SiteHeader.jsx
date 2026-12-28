@@ -1,8 +1,9 @@
 import { useState } from "react";
 import { NavLink, Link, useLocation } from "react-router-dom";
 import { Menu, ShoppingBag, X } from "lucide-react";
-import { useCart } from "../hooks/useCart.jsx";
-import { SITE_CONFIG } from "../utils/siteConfig.js";
+import { BRAND_MEDIA } from "../../assets/media.js";
+import { useCart } from "../../hooks/useCart.jsx";
+import { SITE_CONFIG } from "../../utils/siteConfig.js";
 
 const NAV_ITEMS = [
   { to: "/", label: "Home", end: true },
@@ -24,7 +25,7 @@ export function SiteHeader() {
       <div className="container site-header__inner">
         <Link to="/" className="site-header__brand" aria-label={SITE_CONFIG.name}>
           <img
-            src="/images/brand/sneha-logo-light.png"
+            src={BRAND_MEDIA.logoLight}
             alt={SITE_CONFIG.name}
             className="site-header__logo"
           />

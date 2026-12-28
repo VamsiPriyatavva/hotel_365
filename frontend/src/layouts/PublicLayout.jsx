@@ -1,7 +1,7 @@
 import { Outlet } from "react-router-dom";
-import { CartDrawer } from "../components/CartDrawer.jsx";
-import { SiteFooter } from "../components/SiteFooter.jsx";
-import { SiteHeader } from "../components/SiteHeader.jsx";
+import { CartDrawer } from "../components/layout/CartDrawer.jsx";
+import { SiteFooter } from "../components/layout/SiteFooter.jsx";
+import { SiteHeader } from "../components/layout/SiteHeader.jsx";
 
 export function PublicLayout() {
   return (

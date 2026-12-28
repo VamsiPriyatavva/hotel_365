@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
-import { Field, FormError, FormSuccess } from "../components/FormParts.jsx";
+import { Field, FormError, FormSuccess } from "../components/common/FormParts.jsx";
 import { restaurantApi } from "../services/restaurantApi.js";
 
 export function ResetPasswordPage() {

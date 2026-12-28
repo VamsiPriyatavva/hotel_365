@@ -6,7 +6,7 @@ import {
   SITE_CONFIG,
   formatDateTime,
   formatRupees,
-} from "../utils/siteConfig.js";
+} from "../../utils/siteConfig.js";
 
 export function BillViewModal({ bill, onClose }) {
   const [pdfError, setPdfError] = useState("");
@@ -18,7 +18,7 @@ export function BillViewModal({ bill, onClose }) {
     setPdfError("");
     setPdfMsg("");
     try {
-      const { downloadBillPdf } = await import("../utils/pdfBill.js");
+      const { downloadBillPdf } = await import("../../utils/pdfBill.js");
       await downloadBillPdf(bill);
       setPdfMsg("PDF ready. Use Save PDF to save or share it again.");
     } catch {
@@ -53,7 +53,6 @@ export function BillViewModal({ bill, onClose }) {
               {SITE_CONFIG.town} · {SITE_CONFIG.phoneDisplay}
             </p>
           </div>
-
           <div style={{ marginTop: "0.75rem", fontSize: "0.85rem", display: "grid", gap: "0.2rem" }}>
             <div><strong>Bill:</strong> {bill.bill_reference}</div>
             <div><strong>Time:</strong> {formatDateTime(bill.created_at)}</div>
@@ -67,15 +66,9 @@ export function BillViewModal({ bill, onClose }) {
             </div>
             {bill.notes && <div><strong>Notes:</strong> {bill.notes}</div>}
           </div>
-
           <table className="data-table" style={{ marginTop: "0.85rem" }}>
             <thead>
-              <tr>
-                <th>Dish</th>
-                <th>Qty</th>
-                <th>Price</th>
-                <th style={{ textAlign: "right" }}>Amount</th>
-              </tr>
+              <tr><th>Dish</th><th>Qty</th><th>Price</th><th style={{ textAlign: "right" }}>Amount</th></tr>
             </thead>
             <tbody>
               {(bill.items || []).map((line, idx) => (
@@ -88,18 +81,7 @@ export function BillViewModal({ bill, onClose }) {
               ))}
             </tbody>
           </table>
-
-          <div
-            style={{
-              display: "flex",
-              justifyContent: "space-between",
-              marginTop: "0.85rem",
-              paddingTop: "0.65rem",
-              borderTop: "2px solid var(--primary)",
-              fontWeight: 900,
-              fontSize: "1.15rem",
-            }}
-          >
+          <div style={{ display: "flex", justifyContent: "space-between", marginTop: "0.85rem", paddingTop: "0.65rem", borderTop: "2px solid var(--primary)", fontWeight: 900, fontSize: "1.15rem" }}>
             <span>Total</span>
             <span>{formatRupees(bill.total_amount)}</span>
           </div>

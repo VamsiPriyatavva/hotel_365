@@ -1,5 +1,5 @@
 import { BrowserRouter, Route, Routes, Link } from "react-router-dom";
-import { ProtectedRoute } from "./components/ProtectedRoute.jsx";
+import { ProtectedRoute } from "./components/common/ProtectedRoute.jsx";
 import { AuthProvider } from "./hooks/useAuth.jsx";
 import { CartProvider } from "./hooks/useCart.jsx";
 import { PublicLayout } from "./layouts/PublicLayout.jsx";

@@ -1,8 +1,9 @@
 import { useEffect, useState } from "react";
 import { useSearchParams } from "react-router-dom";
 import { Minus, Plus, Search, ShoppingBag } from "lucide-react";
-import { VegBadge } from "../components/FormParts.jsx";
-import { PageIntro } from "../components/PageIntro.jsx";
+import { BRAND_MEDIA } from "../assets/media.js";
+import { VegBadge } from "../components/common/FormParts.jsx";
+import { PageIntro } from "../components/common/PageIntro.jsx";
 import { useCart } from "../hooks/useCart.jsx";
 import { restaurantApi } from "../services/restaurantApi.js";
 import { formatRupees } from "../utils/siteConfig.js";
@@ -172,7 +173,7 @@ export function MenuPage() {
                   <li key={item.id} className="dish-card">
                     <div className="dish-card__media">
                       <img
-                        src={item.image_url || "/images/categories/cat-biryani.webp"}
+                        src={item.image_url || BRAND_MEDIA.fallbackCategory}
                         alt={item.name}
                         width="480"
                         height="360"

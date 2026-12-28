@@ -1,5 +1,5 @@
 import { Clock, MapPin, MessageCircle, Phone } from "lucide-react";
-import { PageIntro } from "../components/PageIntro.jsx";
+import { PageIntro } from "../components/common/PageIntro.jsx";
 import { SITE_CONFIG, whatsappUrl } from "../utils/siteConfig.js";
 
 export function ContactPage() {

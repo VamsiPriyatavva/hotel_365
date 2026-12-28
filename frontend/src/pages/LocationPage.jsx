@@ -1,5 +1,5 @@
 import { Clock, MapPin, Navigation, Phone } from "lucide-react";
-import { PageIntro } from "../components/PageIntro.jsx";
+import { PageIntro } from "../components/common/PageIntro.jsx";
 import { SITE_CONFIG } from "../utils/siteConfig.js";
 
 export function LocationPage() {

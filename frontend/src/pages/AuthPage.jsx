@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Navigate, useNavigate } from "react-router-dom";
-import { Field, FormError, FormSuccess } from "../components/FormParts.jsx";
+import { Field, FormError, FormSuccess } from "../components/common/FormParts.jsx";
 import { useAuth } from "../hooks/useAuth.jsx";
 import { restaurantApi } from "../services/restaurantApi.js";
 

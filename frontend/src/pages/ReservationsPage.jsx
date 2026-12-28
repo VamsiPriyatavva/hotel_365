@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { ArrowRight, CreditCard, UserRound, UtensilsCrossed } from "lucide-react";
-import { Field, FormError } from "../components/FormParts.jsx";
-import { PageIntro } from "../components/PageIntro.jsx";
+import { Field, FormError } from "../components/common/FormParts.jsx";
+import { PageIntro } from "../components/common/PageIntro.jsx";
 import { restaurantApi } from "../services/restaurantApi.js";
 import { PHONE_REGEX, SITE_CONFIG, formatRupees, todayIST } from "../utils/siteConfig.js";
 

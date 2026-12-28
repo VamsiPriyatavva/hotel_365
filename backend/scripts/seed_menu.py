@@ -8,7 +8,7 @@ from pathlib import Path
 sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from app.database.session import SessionLocal
-from app.services.seed import seed_menu_data
+from app.services.seed_service import seed_menu_data
 
 
 def main() -> None:
