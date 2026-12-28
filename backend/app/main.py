@@ -1,3 +1,5 @@
+import logging
+
 from fastapi import FastAPI, Request
 from fastapi.middleware.cors import CORSMiddleware
 from fastapi.staticfiles import StaticFiles
@@ -6,8 +8,16 @@ from app.api.v1.router import api_v1_router
 from app.core.config import settings
 from app.core.errors import register_exception_handlers
 
+logger = logging.getLogger("sneha.api")
+
 
 def create_app() -> FastAPI:
+    if settings.is_production and "insecure" in settings.JWT_SECRET_KEY.lower():
+        logger.warning(
+            "SECURITY WARNING: JWT_SECRET_KEY is using a development default in production. "
+            "Set a strong random secret in .env."
+        )
+
     app = FastAPI(
         title=settings.APP_NAME,
         version=settings.APP_VERSION,
