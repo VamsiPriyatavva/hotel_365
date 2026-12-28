@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+@theme {
+  --font-serif: "Fraunces", Georgia, "Times New Roman", serif;
+  --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+
+  --color-espresso: #231710;
+  --color-tamarind: #342116;
+  --color-parchment: #fbf6ee;
+  --color-sand: #f3eadc;
+  --color-sand-deep: #e8dac4;
+  --color-chili: #b83a22;
+  --color-chili-deep: #922a17;
+  --color-turmeric: #c98a22;
+  --color-turmeric-soft: #e9be69;
+  --color-leaf: #2f5c3e;
+  --color-leaf-soft: #e6f0e8;
+  --color-ink: #261912;
+  --color-ink-muted: #665143;
+}
+
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    font-family: var(--font-sans);
+    background-color: var(--color-parchment);
+    color: var(--color-ink);
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-serif);
+    font-optical-sizing: auto;
+  }
+}
+
+/* Custom scrollbar hiding for horizontal editorial rails */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+/* Subtle warm border texture utility */
+.brass-divider {
+  background: linear-gradient(
+    90deg,
+    transparent 0%,
+    rgba(201, 138, 34, 0.45) 50%,
+    transparent 100%
+  );
+}
+
+/* Delicate Kolam-inspired dot pattern for dark sections */
+.heritage-dots {
+  background-image: radial-gradient(rgba(233, 190, 105, 0.14) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+/* Subtle fade-up animation for page transitions */
+@keyframes fadeUp {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.animate-fade-up {
+  animation: fadeUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .animate-fade-up {
+    animation: none;
+  }
+}

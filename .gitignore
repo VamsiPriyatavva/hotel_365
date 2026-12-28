@@ -1,0 +1,51 @@
+# Dependencies
+node_modules/
+frontend/node_modules/
+.pnp/
+.pnp.js
+
+# Build outputs
+dist/
+frontend/dist/
+.tanstack/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+.venv/
+venv/
+backend/.venv/
+backend/venv/
+*.egg-info/
+.pytest_cache/
+
+# Environment & secrets
+.env
+.env.local
+.env.*.local
+frontend/.env
+backend/.env
+*.pem
+*.key
+
+# Backups & database dumps (never commit production data)
+backups/
+*.sql.gz
+*.dump
+
+# Uploaded media at runtime
+backend/uploads/*
+!backend/uploads/.gitkeep
+
+# Local SQLite fallback / test DBs
+*.db
+*.sqlite
+*.sqlite3
+
+# Logs & OS files
+*.log
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/
